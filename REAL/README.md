@@ -4,7 +4,7 @@ Aqui está o que é **real** no projecto — ficheiros Windows autênticos, com 
 
 | Ficheiro | O que faz |
 | --- | --- |
-| `virus.exe` | Diálogo **Sim/Não** → abre `../virus.html` (cópia de `index.html`) |
+| `virus.exe` | Diálogo **Sim/Não** → amigo virtual estilo BonziBuddy (janela pequena com frases, `Fechar (ESC)`, botão "Abrir simulação"). Também copiado para `Downloads\virus.exe` a pedido |
 | `virus-launcher.cs` | Código-fonte de `virus.exe` |
 | `antivirus.exe` | Diálogo **Sim/Não** → abre `../IRREAL/paginas/antivirus.html` |
 | `antivirus-launcher.cs` | Código-fonte de `antivirus.exe` |
