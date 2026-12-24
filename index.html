@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIRUS DO FILIPE — SIMULAÇÃO (-not)</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/virus.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>versão -not · não é um vírus real</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="index.html" class="ativo">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SIMULAÇÃO INOFENSIVA</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro" id="estado-desinfetado">
+      Sistema limpo: esta página nunca acedeu à câmara, a ficheiros ou a dados do dispositivo.
+      <button type="button" class="botao" data-reiniciar>Reiniciar simulação</button>
+    </div>
+
+    <h1 class="titulo">VIRUS DO FILIPE</h1>
+    <p class="subtitulo">
+      O "vírus" que não é vírus · <strong>-not</strong> · hora do sistema:
+      <span id="relogio-topo">--:--:--</span>
+    </p>
+
+    <section class="caixa" aria-label="Sequência simulada">
+      <h2>Estado da "infecção" (fictícia)</h2>
+      <div class="barra-progresso">
+        <div class="preenchimento" id="barra-progresso"></div>
+      </div>
+      <div class="metricas">
+        <span>Progresso: <strong id="percentagem">0%</strong></span>
+        <span>"Ficheiros afectados": <strong id="contador-ficheiros">0</strong> (números inventados)</span>
+      </div>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+      <div class="botoes">
+        <button type="button" class="botao botao-limpo" data-desinfetar>DESINFETAR AGORA (ESC)</button>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Módulos simulados">
+      <h2>Módulos de "acesso" — todos encenados</h2>
+      <div class="grade">
+        <a class="cartao" href="camara.html">
+          <span class="etiqueta">MÓDULO 01 · SIMULADO</span>
+          <strong>Câmara</strong>
+          <p>Visor falso com ruído e capturas inventadas. Nenhuma permissão é pedida.</p>
+        </a>
+        <a class="cartao" href="galeria.html">
+          <span class="etiqueta">MÓDULO 02 · SIMULADO</span>
+          <strong>Galeria</strong>
+          <p>Miniaturas geradas por CSS. Nenhuma foto real é lida nem mostrada.</p>
+        </a>
+        <a class="cartao" href="acesso_dispositivo.html">
+          <span class="etiqueta">MÓDULO 03 · SIMULADO</span>
+          <strong>Acesso ao dispositivo</strong>
+          <p>Interruptores dramáticos que não ligam a nada. Nenhum dado é recolhido.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Nota de segurança">
+      <h2>O que este projeto NÃO faz</h2>
+      <p class="subtitulo">
+        Não pede permissões de câmara, microfone ou localização · não lê ficheiros ·
+        não envia dados para lado nenhum · não altera o sistema · não se propaga ·
+        não bloqueia o navegador. O nome termina em <strong>-not</strong> precisamente por isso:
+        parece um vírus, é apenas uma brincadeira teatral.
+      </p>
+    </section>
+  </main>
+
+  <div class="fundo-modal escondido" id="modal-susto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <div class="modal">
+      <h2 id="titulo-modal">[AVISO SIMULADO]</h2>
+      <p>
+        "O VIRUS DO FILIPE tomou controlo do sistema!" — mentira! Isto é só um efeito
+        de susto em HTML/CSS/JS, sem qualquer acesso real ao seu computador.
+      </p>
+      <div class="botoes">
+        <button type="button" class="botao" id="fechar-modal">Fechar aviso</button>
+        <button type="button" class="botao botao-limpo" id="desinfetar-modal">Desinfetar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    VirusDoFilipe-not · simulação inofensiva · sem dependências · prima ESC para terminar
+  </footer>
+</body>
+</html>

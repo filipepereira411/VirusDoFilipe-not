@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câmara (SIMULADA) — VirusDoFilipe-not</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/camara.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>módulo 01 · câmara simulada</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="index.html">Início</a>
+      <a href="camara.html" class="ativo">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM ACESSO REAL</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro">
+      Esta página <strong>não pede nem acede à sua câmara</strong>. O visor e as "capturas"
+      são desenhados apenas com CSS/JS. Nenhuma imagem é gravada ou enviada.
+    </div>
+
+    <h1 class="titulo">CÂMARA</h1>
+    <p class="subtitulo">Acesso "concedido" (fictício) · hora: <span id="relogio-topo">--:--:--</span></p>
+
+    <section class="caixa" aria-label="Visor simulado">
+      <h2>Visor — sinal fictício</h2>
+      <div class="visor" id="visor">
+        <span class="rec" id="indicador-rec"><span class="ponto"></span> REC · SIMULAÇÃO</span>
+        <span class="relogio-visor" id="relogio-visor">--:--:--</span>
+        <span class="visor-texto" id="texto-visor">SEM SINAL REAL</span>
+        <span class="visor-sub">Nenhum dispositivo de captura foi usado</span>
+      </div>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-capturar">"Capturar" foto fictícia</button>
+        <button type="button" class="botao" id="botao-alternar">Desligar visor</button>
+      </div>
+      <div class="miniaturas" id="miniaturas"></div>
+    </section>
+
+    <section class="caixa" aria-label="Registo simulado">
+      <h2>Registo</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    VirusDoFilipe-not · câmara 100% simulada · prima ESC para terminar
+  </footer>
+</body>
+</html>

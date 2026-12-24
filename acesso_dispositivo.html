@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso ao Dispositivo (SIMULADO) — VirusDoFilipe-not</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/dispositivo.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>módulo 03 · acesso ao dispositivo simulado</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="index.html">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html" class="ativo">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM PERMISSÕES REAIS</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro">
+      Os botões abaixo <strong>não pedem nem concedem permissões reais</strong>.
+      São apenas interruptores visuais: o browser nunca é autorizado a aceder a câmara,
+      microfone, localização, ficheiros ou contactos.
+    </div>
+
+    <h1 class="titulo">DISPOSITIVO</h1>
+    <p class="subtitulo">Painel de "acesso total" (encenado) · hora: <span id="relogio-topo">--:--:--</span></p>
+
+    <section class="caixa" aria-label="Permissões simuladas">
+      <h2>Permissões — todas fictícias</h2>
+      <div id="lista-permissoes"></div>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-tudo">"Conceder tudo" (fictício)</button>
+        <button type="button" class="botao" id="botao-revogar">Revogar tudo</button>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Informação pública do navegador">
+      <h2>Informação pública do navegador</h2>
+      <p class="subtitulo">Apenas dados já visíveis na janela do browser — nada é enviado nem guardado.</p>
+      <div class="dados-browser" id="dados-browser"></div>
+    </section>
+
+    <section class="caixa" aria-label="Registo simulado">
+      <h2>Registo</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    VirusDoFilipe-not · acessos 100% simulados · prima ESC para terminar
+  </footer>
+</body>
+</html>
