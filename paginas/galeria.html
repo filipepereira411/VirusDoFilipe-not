@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria (SIMULADA) — VirusDoFilipe-not</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/comum.js" defer></script>
+  <script src="../js/galeria.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>módulo 02 · galeria simulada</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="../index.html">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html" class="ativo">Galeria</a>
+      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM FICHEIROS REAIS</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro">
+      Esta galeria <strong>não lê nem mostra ficheiros do seu dispositivo</strong>.
+      Todas as miniaturas são desenhadas em &lt;canvas&gt; com formas e cores geradas por código.
+    </div>
+
+    <h1 class="titulo" data-text="GALERIA">GALERIA</h1>
+    <p class="subtitulo">
+      "Fotos encontradas": <strong id="total-fotos">0</strong> ·
+      "apagadas" (fictícias): <strong id="fotos-apagadas">0</strong> ·
+      fotos reais acedidas: <strong>0</strong>
+    </p>
+
+    <section class="caixa" aria-label="Pré-visualização">
+      <h2>Pré-visualização fictícia</h2>
+      <div class="preview-foto" id="preview">Seleccione uma miniatura para ver o "conteúdo" inventado</div>
+      <canvas id="preview-canvas" class="preview-foto escondido" width="640" height="320"></canvas>
+      <p class="subtitulo legenda-preview" id="preview-legenda">Seleccione uma miniatura para ver o "conteúdo" inventado</p>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-apagar">"Apagar" seleccionada (fictício)</button>
+        <button type="button" class="botao" id="botao-restaurar">Restaurar galeria fictícia</button>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Miniaturas simuladas">
+      <h2>Miniaturas inventadas</h2>
+      <div class="grelha-fotos" id="grelha-fotos"></div>
+    </section>
+
+    <section class="caixa" aria-label="Registo">
+      <h2>Terminal de eventos simulados</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    VirusDoFilipe-not v2 · galeria 100% simulada · prima ESC para terminar
+  </footer>
+</body>
+</html>

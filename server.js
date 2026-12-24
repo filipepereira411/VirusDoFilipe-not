@@ -31,10 +31,17 @@ const MIME = {
 const PAGINAS = new Set([
   "/index.html",
   "/virus.html",
-  "/camara.html",
-  "/galeria.html",
-  "/acesso_dispositivo.html",
+  "/paginas/camara.html",
+  "/paginas/galeria.html",
+  "/paginas/acesso_dispositivo.html",
 ]);
+
+// Compatibilidade com os caminhos antigos (raiz -> paginas/)
+const ALIASES = {
+  "/camara.html": "/paginas/camara.html",
+  "/galeria.html": "/paginas/galeria.html",
+  "/acesso_dispositivo.html": "/paginas/acesso_dispositivo.html",
+};
 
 function enviarTexto(res, codigo, texto) {
   res.writeHead(codigo, { "Content-Type": "text/plain; charset=utf-8" });
@@ -72,7 +79,7 @@ function handleApi(req, res, pathname) {
       simulacao: true,
       perigoso: false,
       acessoReal: false,
-      paginas: ["/index.html", "/camara.html", "/galeria.html", "/acesso_dispositivo.html"],
+      paginas: ["/index.html", "/virus.html", "/paginas/camara.html", "/paginas/galeria.html", "/paginas/acesso_dispositivo.html"],
       nota: "O sufixo '-not' significa: parece um vírus, não é um vírus.",
     });
   }
@@ -92,6 +99,11 @@ async function servirEstatico(req, res, pathname) {
   }
 
   if (rel === "/") rel = "/index.html";
+
+  if (ALIASES[rel]) {
+    res.writeHead(302, { Location: ALIASES[rel] });
+    return res.end();
+  }
 
   const bloqueado =
     rel.startsWith("/.") ||

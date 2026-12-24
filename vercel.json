@@ -1,5 +1,10 @@
 {
   "builds": [
     { "src": "**/*.{html,css,js}", "use": "@vercel/static" }
+  ],
+  "rewrites": [
+    { "source": "/camara.html", "destination": "/paginas/camara.html" },
+    { "source": "/galeria.html", "destination": "/paginas/galeria.html" },
+    { "source": "/acesso_dispositivo.html", "destination": "/paginas/acesso_dispositivo.html" }
   ]
 }

@@ -1,9 +1,8 @@
 "use strict";
 
 /* ==========================================================================
-   VirusDoFilipe-not — painel de permissões encenado
-   Nenhuma chamada a navigator.mediaDevices, Geolocation, File System Access
-   ou qualquer API sensível. Apenas informação pública e não identificável.
+   VirusDoFilipe-not v2 — consola de permissões encenada
+   Nenhuma API sensível é chamada. Apenas informação pública do browser.
    ========================================================================== */
 
 (function () {
@@ -17,17 +16,21 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const V = window.VirusNot;
+    V.iniciar();
+
     const lista = document.getElementById("lista-permissoes");
     const dados = document.getElementById("dados-browser");
     const botaoTudo = document.getElementById("botao-tudo");
     const botaoRevogar = document.getElementById("botao-revogar");
+    const barraTransferencia = document.getElementById("barra-transferencia");
+    const textoTransferencia = document.getElementById("texto-transferencia");
 
     const estados = new Map();
     const etiquetas = new Map();
+    let transferencia = 0;
 
     MODULOS.forEach(([nome, descricao]) => {
       estados.set(nome, false);
-
       const linha = document.createElement("div");
       linha.className = "linha-permissao";
 
@@ -38,55 +41,66 @@
       nota.textContent = descricao;
       info.append(titulo, nota);
 
-      const selector = document.createElement("div");
-      selector.className = "botoes";
-
+      const controles = document.createElement("div");
+      controles.className = "controles-linha";
       const alternar = document.createElement("button");
       alternar.type = "button";
       alternar.className = "botao";
       alternar.textContent = "Simular acesso";
-
       const etiqueta = document.createElement("span");
       etiqueta.className = "estado-permissao";
-      etiqueta.textContent = "NÃO AUTORIZADO (REAL)";
+      etiqueta.textContent = "NEGADO (REAL)";
       etiquetas.set(nome, etiqueta);
 
       alternar.addEventListener("click", () => {
-        const novo = !estados.get(nome);
-        estados.set(nome, novo);
-        actualizar(nome);
+        definir(nome, !estados.get(nome));
       });
 
-      selector.append(alternar, etiqueta);
-      linha.append(info, selector);
+      controles.append(alternar, etiqueta);
+      linha.append(info, controles);
       lista.appendChild(linha);
     });
 
-    function actualizar(nome) {
-      const concedido = estados.get(nome);
+    function definir(nome, concedido) {
+      estados.set(nome, concedido);
       const etiqueta = etiquetas.get(nome);
-      etiqueta.textContent = concedido
-        ? "CONCEDIDO (APENAS NO ECRÃ)"
-        : "NÃO AUTORIZADO (REAL)";
+      etiqueta.textContent = concedido ? "CONCEDIDO (SÓ NO ECRÃ)" : "NEGADO (REAL)";
       etiqueta.classList.toggle("concedido", concedido);
-      V.logar(`${nome}: ${concedido ? '"acesso" encenado' : "encenado desligado"}.`, concedido ? "aviso" : "ok");
+      etiqueta.classList.toggle("revogado", !concedido);
+      V.logar(`${nome}: ${concedido ? '"acesso" encenado' : "interruptor reposto"}.`, concedido ? "aviso" : "ok");
+      V.guardar();
     }
 
     botaoTudo.addEventListener("click", () => {
-      MODULOS.forEach(([nome]) => {
-        estados.set(nome, true);
-        actualizar(nome);
+      MODULOS.forEach(([nome], i) => {
+        window.setTimeout(() => definir(nome, true), i * 220);
       });
-      V.logar('"Acesso total" fictício activado. Nada foi concedido ao browser.', "aviso");
+      V.notificar("ACESSO TOTAL (FICTÍCIO)", "Todos os interruptores mudaram no ecrã. Nada foi concedido.");
+      V.logar('"Acesso total" encenado — 0 permissões reais.', "erro");
+      V.aumentarNivel(15);
+      iniciarTransferencia();
     });
 
     botaoRevogar.addEventListener("click", () => {
-      MODULOS.forEach(([nome]) => {
-        estados.set(nome, false);
-        actualizar(nome);
-      });
-      V.logar("Todos os interruptores fictícios repostos.", "ok");
+      MODULOS.forEach(([nome]) => definir(nome, false));
+      transferencia = 0;
+      if (barraTransferencia) barraTransferencia.style.width = "0%";
+      if (textoTransferencia) textoTransferencia.textContent = "0 bytes enviados · 0 pedidos de rede";
+      V.notificar("PERMISSÕES REPOSTAS", "Nenhum dado saiu do browser em nenhum momento.", true);
     });
+
+    function iniciarTransferencia() {
+      transferencia = 0;
+      const id = window.setInterval(() => {
+        transferencia = Math.min(100, transferencia + 5);
+        if (barraTransferencia) barraTransferencia.style.width = `${transferencia}%`;
+        if (textoTransferencia) {
+          textoTransferencia.textContent = `Transferência encenada: ${transferencia}% · 0 bytes enviados`;
+        }
+        if (transferencia >= 100) window.clearInterval(id);
+      }, 120);
+      V.aoDesinfetar(() => window.clearInterval(id));
+    }
 
     const publicos = [
       ["Idioma do browser", navigator.language || "desconhecido"],
@@ -94,7 +108,6 @@
       ["Fuso horário", Intl.DateTimeFormat().resolvedOptions().timeZone || "desconhecido"],
       ["Página actual", window.location.pathname],
     ];
-
     publicos.forEach(([rotulo, valor]) => {
       const caixa = document.createElement("div");
       caixa.className = "dado";
@@ -106,7 +119,7 @@
       dados.appendChild(caixa);
     });
 
-    V.logar("Módulo de dispositivo SIMULADO carregado.", "aviso");
+    V.logar("CONSOLA DE DISPOSITIVO SIMULADA carregada.", "aviso");
     V.logar("Nenhuma permissão real foi solicitada.", "ok");
   });
 })();

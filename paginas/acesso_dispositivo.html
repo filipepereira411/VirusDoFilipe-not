@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso ao Dispositivo (SIMULADO) — VirusDoFilipe-not</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/comum.js" defer></script>
+  <script src="../js/dispositivo.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>módulo 03 · consola de dispositivo simulada</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="../index.html">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html" class="ativo">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM PERMISSÕES REAIS</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro">
+      Os botões abaixo <strong>não pedem nem concedem permissões reais</strong>.
+      São apenas interruptores visuais: o browser nunca é autorizado a aceder a câmara,
+      microfone, localização, ficheiros ou contactos. A barra de "transferência" não envia nada.
+    </div>
+
+    <h1 class="titulo" data-text="DISPOSITIVO">DISPOSITIVO</h1>
+    <p class="subtitulo">Consola de "acesso total" (encenado) · hora: <span id="relogio-topo">--:--:--</span></p>
+
+    <section class="caixa" aria-label="Permissões simuladas">
+      <h2>Permissões — todas fictícias</h2>
+      <div id="lista-permissoes"></div>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-tudo">"Conceder tudo" (fictício)</button>
+        <button type="button" class="botao botao-limpo" id="botao-revogar">Revogar tudo</button>
+      </div>
+      <div class="barra-progresso">
+        <div class="preenchimento ciano" id="barra-transferencia"></div>
+      </div>
+      <div class="metricas">
+        <span id="texto-transferencia">0 bytes enviados · 0 pedidos de rede</span>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Informação pública do navegador">
+      <h2>Informação pública do navegador</h2>
+      <p class="subtitulo">Apenas dados já visíveis na janela do browser — nada é enviado nem guardado.</p>
+      <div class="dados-browser" id="dados-browser"></div>
+    </section>
+
+    <section class="caixa" aria-label="Registo">
+      <h2>Terminal de eventos simulados</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    VirusDoFilipe-not v2 · acessos 100% simulados · prima ESC para terminar
+  </footer>
+</body>
+</html>

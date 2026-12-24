@@ -12,73 +12,98 @@
   <header class="barra-topo">
     <div class="marca">
       VIRUS DO FILIPE
-      <small>versão -not · não é um vírus real</small>
+      <small>v2 · versão -not · não é um vírus</small>
     </div>
     <nav class="navegacao" aria-label="Navegação">
       <a href="index.html" class="ativo">Início</a>
-      <a href="camara.html">Câmara</a>
-      <a href="galeria.html">Galeria</a>
-      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <a href="paginas/camara.html">Câmara</a>
+      <a href="paginas/galeria.html">Galeria</a>
+      <a href="paginas/acesso_dispositivo.html">Dispositivo</a>
       <button type="button" data-desinfetar>Desinfetar</button>
     </nav>
     <span class="selo">SIMULAÇÃO INOFENSIVA</span>
   </header>
 
   <main class="conteudo">
-    <div class="aviso-seguro" id="estado-desinfetado">
+    <div class="aviso-seguro escondido" id="estado-desinfetado">
       Sistema limpo: esta página nunca acedeu à câmara, a ficheiros ou a dados do dispositivo.
       <button type="button" class="botao" data-reiniciar>Reiniciar simulação</button>
+      <button type="button" class="botao" id="botao-reiniciar-cena">Recarregar cena</button>
     </div>
 
-    <h1 class="titulo">VIRUS DO FILIPE</h1>
+    <h1 class="titulo" data-text="VIRUS DO FILIPE">VIRUS DO FILIPE</h1>
     <p class="subtitulo">
-      O "vírus" que não é vírus · <strong>-not</strong> · hora do sistema:
+      O "vírus" que não é vírus · <strong>-not</strong> · não afecta nada · hora:
       <span id="relogio-topo">--:--:--</span>
     </p>
 
-    <section class="caixa" aria-label="Sequência simulada">
+    <section class="caixa" aria-label="Nível de infecção fictícia">
       <h2>Estado da "infecção" (fictícia)</h2>
+      <div class="cartoes-metrica">
+        <div class="metrica"><span>Nível encenado</span><strong data-nivel>0%</strong></div>
+        <div class="metrica"><span>"Ficheiros afectados"</span><strong data-contador="ficheiros">0</strong></div>
+        <div class="metrica"><span>"Capturas" fictícias</span><strong data-contador="capturas">0</strong></div>
+        <div class="metrica"><span>Permissões reais</span><strong>0</strong></div>
+      </div>
       <div class="barra-progresso">
-        <div class="preenchimento" id="barra-progresso"></div>
+        <div class="preenchimento" id="barra-progresso" data-barra-nivel></div>
       </div>
       <div class="metricas">
         <span>Progresso: <strong id="percentagem">0%</strong></span>
-        <span>"Ficheiros afectados": <strong id="contador-ficheiros">0</strong> (números inventados)</span>
+        <span>Todos os valores são inventados para o efeito visual</span>
       </div>
-      <div class="terminal" id="terminal" aria-live="polite"></div>
       <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-alerta">Gerar alerta dramático</button>
         <button type="button" class="botao botao-limpo" data-desinfetar>DESINFETAR AGORA (ESC)</button>
       </div>
+    </section>
+
+    <section class="caixa" aria-label="Ficheiros inventados">
+      <h2>"Ficheiros em cifragem" — nomes inventados</h2>
+      <table class="tabela-ficheiros">
+        <thead>
+          <tr><th>Nome fictício</th><th>Estado encenado</th><th>Impacto real</th></tr>
+        </thead>
+        <tbody id="corpo-ficheiros"></tbody>
+      </table>
     </section>
 
     <section class="caixa" aria-label="Módulos simulados">
       <h2>Módulos de "acesso" — todos encenados</h2>
       <div class="grade">
-        <a class="cartao" href="camara.html">
+        <a class="cartao" href="paginas/camara.html">
           <span class="etiqueta">MÓDULO 01 · SIMULADO</span>
-          <strong>Câmara</strong>
-          <p>Visor falso com ruído e capturas inventadas. Nenhuma permissão é pedida.</p>
+          <strong>Câmara CCTV</strong>
+          <p>Feed gerado em &lt;canvas&gt; com ruído e silhueta. Nunca chama getUserMedia.</p>
+          <span class="contador-modulo" data-contador-modulo="capturas">0 registos encenados</span>
         </a>
-        <a class="cartao" href="galeria.html">
+        <a class="cartao" href="paginas/galeria.html">
           <span class="etiqueta">MÓDULO 02 · SIMULADO</span>
           <strong>Galeria</strong>
-          <p>Miniaturas geradas por CSS. Nenhuma foto real é lida nem mostrada.</p>
+          <p>16 miniaturas desenhadas em &lt;canvas&gt;. Nenhuma foto do disco é lida.</p>
+          <span class="contador-modulo" data-contador-modulo="fotosVistas">0 registos encenados</span>
         </a>
-        <a class="cartao" href="acesso_dispositivo.html">
+        <a class="cartao" href="paginas/acesso_dispositivo.html">
           <span class="etiqueta">MÓDULO 03 · SIMULADO</span>
           <strong>Acesso ao dispositivo</strong>
-          <p>Interruptores dramáticos que não ligam a nada. Nenhum dado é recolhido.</p>
+          <p>Interruptores e barra de "transferência" que não ligam a nada.</p>
+          <span class="contador-modulo" data-contador-modulo="permissoes">0 registos encenados</span>
         </a>
       </div>
     </section>
 
+    <section class="caixa" aria-label="Registo">
+      <h2>Terminal de eventos simulados</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+
     <section class="caixa" aria-label="Nota de segurança">
-      <h2>O que este projeto NÃO faz</h2>
+      <h2>Garantia -not</h2>
       <p class="subtitulo">
         Não pede permissões de câmara, microfone ou localização · não lê ficheiros ·
-        não envia dados para lado nenhum · não altera o sistema · não se propaga ·
-        não bloqueia o navegador. O nome termina em <strong>-not</strong> precisamente por isso:
-        parece um vírus, é apenas uma brincadeira teatral.
+        não envia dados para a rede · não altera o sistema · não se propaga ·
+        não bloqueia o navegador. Parece um vírus "a sério", é apenas teatro.
+        O ficheiro <strong>virus.html</strong> é cópia exacta deste <strong>index.html</strong>.
       </p>
     </section>
   </main>
@@ -97,8 +122,10 @@
     </div>
   </div>
 
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
   <footer class="rodape">
-    VirusDoFilipe-not · simulação inofensiva · sem dependências · prima ESC para terminar
+    VirusDoFilipe-not v2 · não é mau, não afecta nada · sem dependências · prima ESC para terminar
   </footer>
 </body>
 </html>

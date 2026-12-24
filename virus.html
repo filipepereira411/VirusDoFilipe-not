@@ -3,15 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=index.html">
-  <title>VIRUS DO FILIPE</title>
+  <title>VIRUS DO FILIPE — SIMULAÇÃO (-not)</title>
   <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/comum.js" defer></script>
+  <script src="js/virus.js" defer></script>
 </head>
 <body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>v2 · versão -not · não é um vírus</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="index.html" class="ativo">Início</a>
+      <a href="paginas/camara.html">Câmara</a>
+      <a href="paginas/galeria.html">Galeria</a>
+      <a href="paginas/acesso_dispositivo.html">Dispositivo</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SIMULAÇÃO INOFENSIVA</span>
+  </header>
+
   <main class="conteudo">
-    <h1 class="titulo">VIRUS DO FILIPE</h1>
-    <p class="subtitulo">A página do "vírus" aparece sempre como <strong>index.html</strong>.</p>
-    <p><a href="index.html">Abrir index.html</a></p>
+    <div class="aviso-seguro escondido" id="estado-desinfetado">
+      Sistema limpo: esta página nunca acedeu à câmara, a ficheiros ou a dados do dispositivo.
+      <button type="button" class="botao" data-reiniciar>Reiniciar simulação</button>
+      <button type="button" class="botao" id="botao-reiniciar-cena">Recarregar cena</button>
+    </div>
+
+    <h1 class="titulo" data-text="VIRUS DO FILIPE">VIRUS DO FILIPE</h1>
+    <p class="subtitulo">
+      O "vírus" que não é vírus · <strong>-not</strong> · não afecta nada · hora:
+      <span id="relogio-topo">--:--:--</span>
+    </p>
+
+    <section class="caixa" aria-label="Nível de infecção fictícia">
+      <h2>Estado da "infecção" (fictícia)</h2>
+      <div class="cartoes-metrica">
+        <div class="metrica"><span>Nível encenado</span><strong data-nivel>0%</strong></div>
+        <div class="metrica"><span>"Ficheiros afectados"</span><strong data-contador="ficheiros">0</strong></div>
+        <div class="metrica"><span>"Capturas" fictícias</span><strong data-contador="capturas">0</strong></div>
+        <div class="metrica"><span>Permissões reais</span><strong>0</strong></div>
+      </div>
+      <div class="barra-progresso">
+        <div class="preenchimento" id="barra-progresso" data-barra-nivel></div>
+      </div>
+      <div class="metricas">
+        <span>Progresso: <strong id="percentagem">0%</strong></span>
+        <span>Todos os valores são inventados para o efeito visual</span>
+      </div>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-alerta">Gerar alerta dramático</button>
+        <button type="button" class="botao botao-limpo" data-desinfetar>DESINFETAR AGORA (ESC)</button>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Ficheiros inventados">
+      <h2>"Ficheiros em cifragem" — nomes inventados</h2>
+      <table class="tabela-ficheiros">
+        <thead>
+          <tr><th>Nome fictício</th><th>Estado encenado</th><th>Impacto real</th></tr>
+        </thead>
+        <tbody id="corpo-ficheiros"></tbody>
+      </table>
+    </section>
+
+    <section class="caixa" aria-label="Módulos simulados">
+      <h2>Módulos de "acesso" — todos encenados</h2>
+      <div class="grade">
+        <a class="cartao" href="paginas/camara.html">
+          <span class="etiqueta">MÓDULO 01 · SIMULADO</span>
+          <strong>Câmara CCTV</strong>
+          <p>Feed gerado em &lt;canvas&gt; com ruído e silhueta. Nunca chama getUserMedia.</p>
+          <span class="contador-modulo" data-contador-modulo="capturas">0 registos encenados</span>
+        </a>
+        <a class="cartao" href="paginas/galeria.html">
+          <span class="etiqueta">MÓDULO 02 · SIMULADO</span>
+          <strong>Galeria</strong>
+          <p>16 miniaturas desenhadas em &lt;canvas&gt;. Nenhuma foto do disco é lida.</p>
+          <span class="contador-modulo" data-contador-modulo="fotosVistas">0 registos encenados</span>
+        </a>
+        <a class="cartao" href="paginas/acesso_dispositivo.html">
+          <span class="etiqueta">MÓDULO 03 · SIMULADO</span>
+          <strong>Acesso ao dispositivo</strong>
+          <p>Interruptores e barra de "transferência" que não ligam a nada.</p>
+          <span class="contador-modulo" data-contador-modulo="permissoes">0 registos encenados</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Registo">
+      <h2>Terminal de eventos simulados</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+
+    <section class="caixa" aria-label="Nota de segurança">
+      <h2>Garantia -not</h2>
+      <p class="subtitulo">
+        Não pede permissões de câmara, microfone ou localização · não lê ficheiros ·
+        não envia dados para a rede · não altera o sistema · não se propaga ·
+        não bloqueia o navegador. Parece um vírus "a sério", é apenas teatro.
+        O ficheiro <strong>virus.html</strong> é cópia exacta deste <strong>index.html</strong>.
+      </p>
+    </section>
   </main>
+
+  <div class="fundo-modal escondido" id="modal-susto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <div class="modal">
+      <h2 id="titulo-modal">[AVISO SIMULADO]</h2>
+      <p>
+        "O VIRUS DO FILIPE tomou controlo do sistema!" — mentira! Isto é só um efeito
+        de susto em HTML/CSS/JS, sem qualquer acesso real ao seu computador.
+      </p>
+      <div class="botoes">
+        <button type="button" class="botao" id="fechar-modal">Fechar aviso</button>
+        <button type="button" class="botao botao-limpo" id="desinfetar-modal">Desinfetar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    VirusDoFilipe-not v2 · não é mau, não afecta nada · sem dependências · prima ESC para terminar
+  </footer>
 </body>
 </html>
