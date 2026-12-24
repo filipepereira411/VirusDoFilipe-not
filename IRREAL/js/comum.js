@@ -183,8 +183,9 @@
       });
       document.querySelectorAll("[data-reiniciar]").forEach((botao) => {
         botao.addEventListener("click", () => {
-          const pasta = window.location.pathname.replace(/\\/g, "/").includes("/paginas/") ? "../" : "";
-          window.location.href = `${pasta}index.html`;
+          const caminho = window.location.pathname.replace(/\\/g, "/");
+          const prefixo = caminho.includes("/IRREAL/paginas/") ? "../../" : "";
+          window.location.href = `${prefixo}index.html`;
         });
       });
       document.addEventListener("keydown", (evento) => {

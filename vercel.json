@@ -3,8 +3,9 @@
     { "src": "**/*.{html,css,js}", "use": "@vercel/static" }
   ],
   "rewrites": [
-    { "source": "/camara.html", "destination": "/paginas/camara.html" },
-    { "source": "/galeria.html", "destination": "/paginas/galeria.html" },
-    { "source": "/acesso_dispositivo.html", "destination": "/paginas/acesso_dispositivo.html" }
+    { "source": "/camara.html", "destination": "/IRREAL/paginas/camara.html" },
+    { "source": "/galeria.html", "destination": "/IRREAL/paginas/galeria.html" },
+    { "source": "/acesso_dispositivo.html", "destination": "/IRREAL/paginas/acesso_dispositivo.html" },
+    { "source": "/antivirus.html", "destination": "/IRREAL/paginas/antivirus.html" }
   ]
 }

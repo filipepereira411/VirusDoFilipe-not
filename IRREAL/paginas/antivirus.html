@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antivirus (SIMULADO) — VirusDoFilipe-not</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/comum.js" defer></script>
+  <script src="../js/antivirus.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      VIRUS DO FILIPE
+      <small>módulo 04 · antivirus simulado</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="../../index.html">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <a href="antivirus.html" class="ativo">Antivirus</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM ACESSO AO PC</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro">
+      <strong>Simulação, não é um antivirus real.</strong> Não inspeciona processos, não lê ficheiros,
+      não encerra nada, não mexe no PC nem nos periféricos. Todos os "ameaças" e resultados são inventados.
+    </div>
+
+    <h1 class="titulo" data-text="ANTIVIRUS">ANTIVIRUS</h1>
+    <p class="subtitulo">
+      Análise encenada · "ameaças" inventadas: <strong id="total-ameacas">0</strong>
+      · processos reais verificados: <strong>0</strong> · hora: <span id="relogio-topo">--:--:--</span>
+    </p>
+
+    <section class="caixa" aria-label="Análise simulada">
+      <h2>Progresso da "análise" (fictícia)</h2>
+      <div class="barra-progresso">
+        <div class="preenchimento" id="barra-analise"></div>
+      </div>
+      <div class="metricas">
+        <span>Progresso: <strong id="percentagem-analise">0%</strong></span>
+        <span>0 bytes lidos · 0 processos tocados</span>
+      </div>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="botao-analisar">Iniciar "análise" fictícia</button>
+        <button type="button" class="botao botao-limpo" id="botao-limpar">"Remover" ameaças (fictício)</button>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Ameaças inventadas">
+      <h2>"Ameaças detectadas" — nomes inventados</h2>
+      <table class="tabela-ficheiros">
+        <thead>
+          <tr><th>Nome fictício</th><th>Estado encenado</th><th>Impacto real</th></tr>
+        </thead>
+        <tbody id="corpo-ameacas"></tbody>
+      </table>
+    </section>
+
+    <section class="caixa" aria-label="Periféricos">
+      <h2>Periféricos — NENHUM acedido</h2>
+      <div class="grade">
+        <div class="cartao"><span class="etiqueta">NÃO ACEDIDO</span><strong>Câmara</strong><p>Sem getUserMedia, sem captura.</p></div>
+        <div class="cartao"><span class="etiqueta">NÃO ACEDIDO</span><strong>Microfone</strong><p>Sem gravação, sem áudio.</p></div>
+        <div class="cartao"><span class="etiqueta">NÃO ACEDIDO</span><strong>Teclado / Rato</strong><p>Sem captura de teclas nem controlo do cursor.</p></div>
+        <div class="cartao"><span class="etiqueta">NÃO ACEDIDO</span><strong>Disco / Ficheiros</strong><p>Sem leitura, escrita ou eliminação.</p></div>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Registo">
+      <h2>Terminal de eventos simulados</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="fundo-modal" id="modal-autorizacao" role="dialog" aria-modal="true" aria-labelledby="titulo-autorizacao">
+    <div class="modal">
+      <h2 id="titulo-autorizacao">[CAMADA IRREAL] PERMITIR "ANÁLISE"?</h2>
+      <p>
+        Isto é uma <strong>simulação de antivirus</strong>. Nada no PC ou nos periféricos será verificado ou alterado.
+        No mundo <strong>REAL</strong>, o <code>REAL/antivirus.exe</code> faz a mesma pergunta Sim/Não antes de abrir esta página.
+      </p>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="autorizar-sim">Sim · iniciar simulação</button>
+        <button type="button" class="botao botao-limpo" id="autorizar-nao">Não · recusar e sair</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    VirusDoFilipe-not v2 · antivirus 100% simulado · não mexe no PC · prima ESC para terminar
+  </footer>
+</body>
+</html>

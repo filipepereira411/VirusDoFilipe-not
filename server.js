@@ -1,11 +1,10 @@
 "use strict";
 
 /* ==========================================================================
-   VirusDoFilipe-not — servidor HTTP sem dependências
-   - Serve index.html (a página do "vírus"), virus.html (redirecciona para
-     index.html), camara.html, galeria.html, acesso_dispositivo.html, css/, js/
-   - API mínima: GET /api/estado (apenas metadados da simulação)
-   - Cabeçalhos de segurança + bloqueio de ficheiros internos
+   VirusDoFilipe-not — servidor HTTP sem dependências (CAMADA REAL)
+   - Raiz: index.html e virus.html (cópia exacta), porta de autorização Sim/Não
+   - IRREAL/: todo o teatro (paginas/, css/, js/)
+   - REAL/: exclusivo do Windows (virus.exe, antivirus.exe, fontes .cs) — NÃO servido
    - Nenhum dado é recolhido, persistido ou enviado para fora
    ========================================================================== */
 
@@ -23,24 +22,24 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
-  ".png": "image/png",
   ".ico": "image/x-icon",
-  ".txt": "text/plain; charset=utf-8",
 };
 
 const PAGINAS = new Set([
   "/index.html",
   "/virus.html",
-  "/paginas/camara.html",
-  "/paginas/galeria.html",
-  "/paginas/acesso_dispositivo.html",
+  "/IRREAL/paginas/camara.html",
+  "/IRREAL/paginas/galeria.html",
+  "/IRREAL/paginas/acesso_dispositivo.html",
+  "/IRREAL/paginas/antivirus.html",
 ]);
 
-// Compatibilidade com os caminhos antigos (raiz -> paginas/)
+// Compatibilidade com os caminhos antigos
 const ALIASES = {
-  "/camara.html": "/paginas/camara.html",
-  "/galeria.html": "/paginas/galeria.html",
-  "/acesso_dispositivo.html": "/paginas/acesso_dispositivo.html",
+  "/camara.html": "/IRREAL/paginas/camara.html",
+  "/galeria.html": "/IRREAL/paginas/galeria.html",
+  "/acesso_dispositivo.html": "/IRREAL/paginas/acesso_dispositivo.html",
+  "/antivirus.html": "/IRREAL/paginas/antivirus.html",
 };
 
 function enviarTexto(res, codigo, texto) {
@@ -70,16 +69,18 @@ function cabecalhosSeguranca(res) {
 }
 
 function handleApi(req, res, pathname) {
-  if (req.method !== "GET") {
-    return enviarTexto(res, 405, "Método não permitido.");
-  }
+  if (req.method !== "GET") return enviarTexto(res, 405, "Método não permitido.");
   if (pathname === "/api/estado") {
     return enviarJson(res, 200, {
       nome: "VirusDoFilipe-not",
+      camadaReal: "Windows: REAL/virus.exe e REAL/antivirus.exe (lançadores com Sim/Não)",
+      camadaIrreal: "Browser: simulação teatral, sem acessos",
       simulacao: true,
       perigoso: false,
       acessoReal: false,
-      paginas: ["/index.html", "/virus.html", "/paginas/camara.html", "/paginas/galeria.html", "/paginas/acesso_dispositivo.html"],
+      mexerNoPC: false,
+      perifericos: "nenhum",
+      paginas: Array.from(PAGINAS),
       nota: "O sufixo '-not' significa: parece um vírus, não é um vírus.",
     });
   }
@@ -107,16 +108,18 @@ async function servirEstatico(req, res, pathname) {
 
   const bloqueado =
     rel.startsWith("/.") ||
+    rel.startsWith("/REAL") ||
     rel === "/server.js" ||
     rel.startsWith("/package") ||
     rel === "/README.md" ||
-    rel === "/.gitignore";
+    rel === "/.gitignore" ||
+    rel.endsWith(".exe") ||
+    rel.endsWith(".cs");
   if (bloqueado) return enviarTexto(res, 404, "Não encontrado.");
 
-  // Só são servidas as páginas conhecidas e os ficheiros de css/ e js/.
   const permitido =
     PAGINAS.has(rel) ||
-    /^\/(css|js)\/[A-Za-z0-9._-]+\.(css|js)$/.test(rel);
+    /^\/IRREAL\/(css|js)\/[A-Za-z0-9._-]+\.(css|js)$/.test(rel);
   if (!permitido) return enviarTexto(res, 404, "Não encontrado.");
 
   const filePath = path.resolve(ROOT, rel.replace(/^\/+/, ""));

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIRUS DO FILIPE — SIMULAÇÃO (-not)</title>
-  <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/comum.js" defer></script>
-  <script src="js/virus.js" defer></script>
+  <link rel="stylesheet" href="IRREAL/css/estilo.css">
+  <script src="IRREAL/js/comum.js" defer></script>
+  <script src="IRREAL/js/virus.js" defer></script>
 </head>
 <body>
   <header class="barra-topo">
@@ -16,9 +16,9 @@
     </div>
     <nav class="navegacao" aria-label="Navegação">
       <a href="index.html" class="ativo">Início</a>
-      <a href="paginas/camara.html">Câmara</a>
-      <a href="paginas/galeria.html">Galeria</a>
-      <a href="paginas/acesso_dispositivo.html">Dispositivo</a>
+      <a href="IRREAL/paginas/camara.html">Câmara</a>
+      <a href="IRREAL/paginas/galeria.html">Galeria</a>
+      <a href="IRREAL/paginas/acesso_dispositivo.html">Dispositivo</a>
       <button type="button" data-desinfetar>Desinfetar</button>
     </nav>
     <span class="selo">SIMULAÇÃO INOFENSIVA</span>
@@ -71,23 +71,29 @@
     <section class="caixa" aria-label="Módulos simulados">
       <h2>Módulos de "acesso" — todos encenados</h2>
       <div class="grade">
-        <a class="cartao" href="paginas/camara.html">
+        <a class="cartao" href="IRREAL/paginas/camara.html">
           <span class="etiqueta">MÓDULO 01 · SIMULADO</span>
           <strong>Câmara CCTV</strong>
           <p>Feed gerado em &lt;canvas&gt; com ruído e silhueta. Nunca chama getUserMedia.</p>
           <span class="contador-modulo" data-contador-modulo="capturas">0 registos encenados</span>
         </a>
-        <a class="cartao" href="paginas/galeria.html">
+        <a class="cartao" href="IRREAL/paginas/galeria.html">
           <span class="etiqueta">MÓDULO 02 · SIMULADO</span>
           <strong>Galeria</strong>
           <p>16 miniaturas desenhadas em &lt;canvas&gt;. Nenhuma foto do disco é lida.</p>
           <span class="contador-modulo" data-contador-modulo="fotosVistas">0 registos encenados</span>
         </a>
-        <a class="cartao" href="paginas/acesso_dispositivo.html">
+        <a class="cartao" href="IRREAL/paginas/acesso_dispositivo.html">
           <span class="etiqueta">MÓDULO 03 · SIMULADO</span>
           <strong>Acesso ao dispositivo</strong>
           <p>Interruptores e barra de "transferência" que não ligam a nada.</p>
           <span class="contador-modulo" data-contador-modulo="permissoes">0 registos encenados</span>
+        </a>
+        <a class="cartao" href="IRREAL/paginas/antivirus.html">
+          <span class="etiqueta">MÓDULO 04 · SIMULADO</span>
+          <strong>Antivirus</strong>
+          <p>Análise encenada com "ameaças" inventadas. Não verifica processos nem mexe no PC.</p>
+          <span class="contador-modulo">REAL/antivirus.exe · Sim/Não</span>
         </a>
       </div>
     </section>
@@ -107,6 +113,20 @@
       </p>
     </section>
   </main>
+
+  <div class="fundo-modal" id="modal-autorizacao" role="dialog" aria-modal="true" aria-labelledby="titulo-autorizacao">
+    <div class="modal">
+      <h2 id="titulo-autorizacao">[CAMADA IRREAL] PERMITIR ACESSO?</h2>
+      <p>
+        Esta é a porta de entrada da <strong>simulação</strong> (IRREAL). Nada será acedido no seu computador.
+        No mundo <strong>REAL</strong>, o <code>REAL/virus.exe</code> faz a mesma pergunta antes de abrir esta página.
+      </p>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="autorizar-sim">Sim · iniciar simulação</button>
+        <button type="button" class="botao botao-limpo" id="autorizar-nao">Não · recusar e sair</button>
+      </div>
+    </div>
+  </div>
 
   <div class="fundo-modal escondido" id="modal-susto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
     <div class="modal">

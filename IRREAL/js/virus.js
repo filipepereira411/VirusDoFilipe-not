@@ -19,6 +19,30 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const V = window.VirusNot;
+
+    // Porta de autorização (IRREAL): nada começa sem "Sim".
+    const porta = document.getElementById("modal-autorizacao");
+    const botaoSim = document.getElementById("autorizar-sim");
+    const botaoNao = document.getElementById("autorizar-nao");
+    if (porta) {
+      if (botaoSim) {
+        botaoSim.addEventListener("click", () => {
+          porta.classList.add("escondido");
+          iniciarCena();
+        });
+      }
+      if (botaoNao) {
+        botaoNao.addEventListener("click", () => {
+          porta.classList.add("escondido");
+          V.desinfetar();
+          V.notificar("ACESSO RECUSADO", "Nada foi iniciado. Nenhum acesso ao PC ou periféricos.", true);
+        });
+      }
+      return;
+    }
+    iniciarCena();
+
+    function iniciarCena() {
     V.iniciar();
     V.logar("VIRUS DO FILIPE v2 (-not) · SIMULAÇÃO SEM DANOS.", "aviso");
 
@@ -118,6 +142,7 @@
 
     if (botaoReiniciar) {
       botaoReiniciar.addEventListener("click", () => window.location.reload());
+    }
     }
   });
 })();
