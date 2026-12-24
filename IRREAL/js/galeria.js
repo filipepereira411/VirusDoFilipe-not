@@ -82,6 +82,8 @@
           ctx.drawImage(canvas, 0, 0, previewCanvas.width, previewCanvas.height);
         }
         preview.classList.add("escondido");
+        const caixaReal = document.getElementById("preview-real");
+        if (caixaReal) caixaReal.classList.add("escondido");
         if (previewCanvas) previewCanvas.classList.remove("escondido");
         previewLegenda.textContent = `${codigo} · gerada agora · 0 bytes de disco`;
         V.incrementar("fotosVistas");
@@ -115,13 +117,77 @@
         apagadas.textContent = "0";
         selecionada = -1;
         if (previewCanvas) previewCanvas.classList.add("escondido");
+        const caixaReal = document.getElementById("preview-real");
+        if (caixaReal) caixaReal.classList.add("escondido");
         preview.classList.remove("escondido");
         previewLegenda.textContent = "Seleccione uma miniatura para ver o 'conteúdo' inventado";
         V.logar("Galeria fictícia reposta.", "ok");
       });
     }
 
+    // ---- Galeria REAL: apenas ficheiros que o próprio utilizador escolher ----
+    // Sem upload, sem persistência, sem File System Access API.
+    const inputReal = document.getElementById("ficheiros-reais");
+    const botaoEscolher = document.getElementById("botao-escolher");
+    const botaoLimparReais = document.getElementById("botao-limpar-reais");
+    const grelhaReal = document.getElementById("grelha-real");
+    const urlsReais = [];
+
+    function limparReais() {
+      urlsReais.splice(0).forEach((u) => URL.revokeObjectURL(u));
+      if (grelhaReal) grelhaReal.innerHTML = "";
+      if (inputReal) inputReal.value = "";
+    }
+
+    if (botaoEscolher && inputReal) {
+      botaoEscolher.addEventListener("click", () => inputReal.click());
+      inputReal.addEventListener("change", () => {
+        const ficheiros = Array.from(inputReal.files || []);
+        if (ficheiros.length === 0) return;
+        limparReais();
+        ficheiros.forEach((ficheiro) => {
+          if (!ficheiro.type.startsWith("image/")) return;
+          const url = URL.createObjectURL(ficheiro);
+          urlsReais.push(url);
+          const botao = document.createElement("button");
+          botao.type = "button";
+          botao.className = "foto real";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = ficheiro.name;
+          const legenda = document.createElement("em");
+          legenda.textContent = `${ficheiro.name} · ${(ficheiro.size / 1024).toFixed(0)} KB`;
+          botao.append(img, legenda);
+          botao.addEventListener("click", () => {
+            if (previewCanvas) previewCanvas.classList.add("escondido");
+            if (preview) preview.classList.add("escondido");
+            const imagem = document.createElement("img");
+            imagem.src = url;
+            imagem.alt = ficheiro.name;
+            imagem.style.width = "100%";
+            imagem.style.height = "100%";
+            imagem.style.objectFit = "contain";
+            const caixa = document.getElementById("preview-real");
+            if (caixa) {
+              caixa.innerHTML = "";
+              caixa.classList.remove("escondido");
+              caixa.appendChild(imagem);
+            }
+            previewLegenda.textContent = `${ficheiro.name} · vista local, nada foi enviado`;
+            V.logar(`Foto REAL aberta localmente: ${ficheiro.name} (0 bytes enviados).`, "ok");
+          });
+          grelhaReal.appendChild(botao);
+        });
+        V.logar(`${urlsReais.length} foto(s) REAL(is) carregada(s) só neste separador.`, "ok");
+      });
+    }
+
+    if (botaoLimparReais) botaoLimparReais.addEventListener("click", limparReais);
+
     V.aoDesinfetar(() => {
+      limparReais();
+      const caixa = document.getElementById("preview-real");
+      if (caixa) { caixa.innerHTML = ""; caixa.classList.add("escondido"); }
       if (botaoRestaurar) botaoRestaurar.click();
     });
   });

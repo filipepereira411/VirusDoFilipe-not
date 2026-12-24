@@ -22,7 +22,7 @@
 
 - `index.html` / `virus.html` — "infecção" fictícia: glitch, progresso, ficheiros inventados, terminal, alertas flutuantes.
 - `IRREAL/paginas/camara.html` — CCTV em `<canvas>`; nunca chama `getUserMedia`.
-- `IRREAL/paginas/galeria.html` — miniaturas em `<canvas>`; nenhum ficheiro lido.
+- `IRREAL/paginas/galeria.html` — galeria **IRREAL** (miniaturas em `<canvas>`) + galeria **REAL** opcional: só se o próprio utilizador clicar em "Escolher fotos reais...", vistas localmente no browser, sem upload, sem guardar e sem alterar ficheiros.
 - `IRREAL/paginas/acesso_dispositivo.html` — permissões e "transferência" encenadas.
 - `IRREAL/paginas/antivirus.html` — "análise" e "ameaças" inventadas; não inspecciona processos nem periféricos.
 

@@ -3,7 +3,7 @@
 Tudo aqui é **imaginário**: HTML + CSS + JS desenhados para parecer um susto, sem efeitos reais.
 
 - `paginas/camara.html` + `js/camara.js` — visor CCTV em `<canvas>`, sem `getUserMedia`.
-- `paginas/galeria.html` + `js/galeria.js` — miniaturas em `<canvas>`, sem API de ficheiros.
+- `paginas/galeria.html` + `js/galeria.js` — galeria **IRREAL** de miniaturas em `<canvas>` + galeria **REAL** opcional: o próprio utilizador escolhe fotos com `<input type="file">`, vistas localmente via `URL.createObjectURL`, sem upload nem persistência.
 - `paginas/acesso_dispositivo.html` + `js/dispositivo.js` — interruptores e barra de "transferência" fictícios.
 - `paginas/antivirus.html` + `js/antivirus.js` — "análise" e "ameaças" inventadas, sem inspecção de processos nem acesso ao PC/periféricos.
 - `css/estilo.css` — tema visual partilhado.

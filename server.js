@@ -11,10 +11,14 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
+const os = require("node:os");
 const path = require("node:path");
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
+// Por omissão só localhost. Para servir na rede local (ex.: 192.168.1.88):
+//   $env:HOST="0.0.0.0"; node server.js
+const HOST = process.env.HOST || "127.0.0.1";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -170,6 +174,21 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`VirusDoFilipe-not (simulação) em http://localhost:${PORT}`);
+function ipsLocais() {
+  const resultado = [];
+  for (const entradas of Object.values(os.networkInterfaces())) {
+    for (const info of entradas || []) {
+      if (info.family === "IPv4" && !info.internal) resultado.push(info.address);
+    }
+  }
+  return resultado;
+}
+
+server.listen(PORT, HOST, () => {
+  console.log(`VirusDoFilipe-not (simulação) em http://${HOST}:${PORT}`);
+  if (HOST === "0.0.0.0" || HOST === "::") {
+    for (const ip of ipsLocais()) {
+      console.log(`  rede local: http://${ip}:${PORT}`);
+    }
+  }
 });
