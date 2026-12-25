@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FILIPE — Enviar e receber mensagens</title>
+  <link rel="stylesheet" href="IRREAL/css/estilo.css">
+  <script src="IRREAL/js/comum.js" defer></script>
+  <script src="IRREAL/js/filipe.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      FILIPE
+      <small>envio e recebimento explícito de dados · -not</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="index.html">Início</a>
+      <a href="IRREAL/paginas/camara.html">Câmara</a>
+      <a href="IRREAL/paginas/galeria.html">Galeria</a>
+      <a href="IRREAL/paginas/acesso_dispositivo.html">Dispositivo</a>
+      <a href="IRREAL/paginas/antivirus.html">Antivirus</a>
+      <a href="Legítima/index.html">Legítima</a>
+    </nav>
+    <span class="selo">DADOS VISÍVEIS</span>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo" data-text="FILIPE">FILIPE</h1>
+    <p class="subtitulo">
+      Esta é a <strong>única</strong> página que envia e recebe dados — e só o que tu escreves.
+      Sem câmara, sem microfone, sem leitura de ficheiros, sem envios escondidos. <strong>Não é um vírus.</strong>
+    </p>
+
+    <section class="caixa" aria-label="Enviar e receber mensagens">
+      <h2>Mensagens · enviar e receber</h2>
+      <p class="subtitulo">
+        As mensagens ficam <strong>apenas em memória</strong> no servidor local (<code>node server.js</code>)
+        e são visíveis para todos os separadores/dispositivos ligados a esse mesmo servidor.
+        Nada é gravado no disco nem enviado para a Internet.
+      </p>
+
+      <form id="form-mensagem" class="botoes">
+        <label class="escondido" for="campo-mensagem">Mensagem</label>
+        <input id="campo-mensagem" type="text" maxlength="500" placeholder="Escreve a tua mensagem..." autocomplete="off" required
+               style="flex:1; min-width:220px; padding:10px 12px; border-radius:6px; border:1px solid var(--borda); background:var(--painel-2); color:var(--texto); font-family:var(--mono); font-size:13px;">
+        <button type="submit" class="botao botao-perigo" id="botao-enviar">Enviar dados</button>
+        <button type="button" class="botao botao-limpo" id="botao-limpar">Limpar mensagens</button>
+      </form>
+
+      <p class="estado" id="estado" role="status" style="margin-top:12px;">A ligar ao servidor local...</p>
+      <p class="erro escondido" id="erro" role="alert"></p>
+
+      <div class="terminal" id="mensagens" aria-live="polite" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="caixa" aria-label="Aplicação Windows e instalador">
+      <h2>App Windows · filipe.exe e instalador</h2>
+      <p class="subtitulo">
+        O painel <strong>filipe.exe</strong> agrega todas as apps em separadores (com <strong>Sim/Não</strong> e <code>ESC</code>).
+        O <strong>instalador</strong> é opcional: só depois de clicares <strong>Sim</strong> copia <code>filipe.exe</code> para
+        <code>%LOCALAPPDATA%\Filipe</code> e cria um atalho no Ambiente de Trabalho, com <code>DESINSTALAR.bat</code>.
+        Sem registo, sem arranque automático, sem periféricos e sem dados escondidos. <strong>Não é um vírus.</strong>
+      </p>
+      <div class="botoes">
+        <a class="botao botao-perigo" href="Transferencias/instalar-filipe.exe" download>Descarregar instalador (instalar-filipe.exe)</a>
+        <a class="botao" href="Transferencias/filipe.exe" download>Descarregar filipe.exe (sem instalar)</a>
+        <a class="botao" href="REAL/filipe-launcher.cs" download>Ver código-fonte (sync /REAL)</a>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="Nota de segurança">
+      <h2>O que esta página faz / não faz</h2>
+      <div class="grade">
+        <div class="cartao">
+          <span class="etiqueta">FAZ</span>
+          <strong>Envia e recebe texto</strong>
+          <p>Apenas o texto que escreves, via <code>/api/mensagens</code> no mesmo servidor.</p>
+        </div>
+        <div class="cartao">
+          <span class="etiqueta">NÃO FAZ</span>
+          <strong>Nada escondido</strong>
+          <p>Não lê ficheiros, câmara, microfone nem dados do sistema. Não toca no PC nem se propaga.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    FILIPE · -not v3 · envio/recebimento explícito, sem dados escondidos · prima ESC para parar a actualização
+  </footer>
+</body>
+</html>

@@ -1,10 +1,11 @@
 "use strict";
 
 /* ==========================================================================
-   VirusDoFilipe-not — servidor HTTP sem dependências (CAMADA REAL)
+   FILIPE — servidor HTTP sem dependências (CAMADA REAL)
    - Raiz: index.html e virus.html (cópia exacta), porta de autorização Sim/Não
    - IRREAL/: todo o teatro (paginas/, css/, js/)
-   - REAL/: exclusivo do Windows (virus.exe, antivirus.exe, fontes .cs) — NÃO servido
+   - Legítima/: app legítima local de câmara/microfone (permissão explícita)
+   - REAL/: exclusivo do Windows (filipe.exe, antivirus.exe, fontes .cs) — NÃO servido
    - Nenhum dado é recolhido, persistido ou enviado para fora
    ========================================================================== */
 
@@ -27,11 +28,31 @@ const MIME = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".exe": "application/octet-stream",
+  ".cs": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
 };
+
+const TRANSFERENCIAS = new Set([
+  "/Transferencias/filipe.exe",
+  "/Transferencias/instalar-filipe.exe",
+]);
+
+// Sync público da pasta REAL (apenas download; nunca executado no servidor)
+const REAL_PUBLICO = new Set([
+  "/REAL/filipe.exe",
+  "/REAL/instalar-filipe.exe",
+  "/REAL/antivirus.exe",
+  "/REAL/filipe-launcher.cs",
+  "/REAL/instalador.cs",
+  "/REAL/antivirus-launcher.cs",
+  "/REAL/README.md",
+]);
 
 const PAGINAS = new Set([
   "/index.html",
   "/virus.html",
+  "/filipe.html",
   "/IRREAL/paginas/camara.html",
   "/IRREAL/paginas/galeria.html",
   "/IRREAL/paginas/acesso_dispositivo.html",
@@ -60,25 +81,37 @@ function enviarJson(res, codigo, objeto) {
   res.end(corpo);
 }
 
-function cabecalhosSeguranca(res) {
+function cabecalhosSeguranca(res, pathname) {
+  const legitima = pathname.startsWith("/Legítima") || pathname.startsWith("/Leg%C3%ADtima");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Referrer-Policy", "same-origin");
-  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader(
+    "Permissions-Policy",
+    legitima ? "camera=(self), microphone=(self), geolocation=()" : "camera=(), microphone=(), geolocation=()"
+  );
   res.setHeader(
     "Content-Security-Policy",
-    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; " +
+    "default-src 'self'; img-src 'self' data:; " +
+      (legitima ? "media-src 'self' blob:; " : "") +
+      "style-src 'self' 'unsafe-inline'; " +
       "script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   );
 }
 
+// Mensagens de texto explícitas, apenas em memória, enviadas/recebidas por filipe.html.
+// Nada é lido do disco nem enviado para fora deste servidor.
+const MENSAGENS = [];
+const LIMITE_MENSAGENS = 100;
+
 function handleApi(req, res, pathname) {
-  if (req.method !== "GET") return enviarTexto(res, 405, "Método não permitido.");
-  if (pathname === "/api/estado") {
+  if (pathname === "/api/estado" && req.method === "GET") {
     return enviarJson(res, 200, {
-      nome: "VirusDoFilipe-not",
-      camadaReal: "Windows: REAL/virus.exe e REAL/antivirus.exe (lançadores com Sim/Não)",
+      nome: "FILIPE",
+      camadaReal: "Windows: REAL/filipe.exe (agrega todas as apps) e REAL/antivirus.exe, com Sim/Não",
       camadaIrreal: "Browser: simulação teatral, sem acessos",
+      camadaLegitima: "Legítima/: pré-visualização local de câmara e microfone, com permissão explícita, sem gravação nem envio",
+      camadaDados: "filipe.html: envio e recebimento explícito de mensagens de texto via /api/mensagens (só em memória)",
       simulacao: true,
       perigoso: false,
       acessoReal: false,
@@ -88,6 +121,34 @@ function handleApi(req, res, pathname) {
       nota: "O sufixo '-not' significa: parece um vírus, não é um vírus.",
     });
   }
+
+  if (pathname === "/api/mensagens") {
+    if (req.method === "GET") return enviarJson(res, 200, { mensagens: MENSAGENS });
+    if (req.method === "POST") {
+      let corpo = "";
+      req.on("data", (parte) => {
+        corpo += parte;
+        if (corpo.length > 4096) req.destroy();
+      });
+      req.on("end", () => {
+        let texto;
+        try { texto = JSON.parse(corpo).texto; } catch { return enviarTexto(res, 400, "JSON inválido."); }
+        if (typeof texto !== "string") return enviarTexto(res, 400, "Campo 'texto' em falta.");
+        texto = texto.trim().slice(0, 500);
+        if (!texto) return enviarTexto(res, 400, "Mensagem vazia.");
+        MENSAGENS.push({ texto, hora: new Date().toISOString() });
+        while (MENSAGENS.length > LIMITE_MENSAGENS) MENSAGENS.shift();
+        return enviarJson(res, 201, { ok: true, total: MENSAGENS.length });
+      });
+      return;
+    }
+    if (req.method === "DELETE") {
+      MENSAGENS.length = 0;
+      return enviarJson(res, 200, { ok: true });
+    }
+    return enviarTexto(res, 405, "Método não permitido.");
+  }
+
   return enviarJson(res, 404, { erro: "Rota não encontrada." });
 }
 
@@ -112,18 +173,20 @@ async function servirEstatico(req, res, pathname) {
 
   const bloqueado =
     rel.startsWith("/.") ||
-    rel.startsWith("/REAL") ||
+    (rel.startsWith("/REAL") && !REAL_PUBLICO.has(rel)) ||
     rel === "/server.js" ||
     rel.startsWith("/package") ||
     rel === "/README.md" ||
     rel === "/.gitignore" ||
-    rel.endsWith(".exe") ||
-    rel.endsWith(".cs");
+    (rel.startsWith("/Transferencias") && !TRANSFERENCIAS.has(rel));
   if (bloqueado) return enviarTexto(res, 404, "Não encontrado.");
 
   const permitido =
     PAGINAS.has(rel) ||
-    /^\/IRREAL\/(css|js)\/[A-Za-z0-9._-]+\.(css|js)$/.test(rel);
+    /^\/IRREAL\/(css|js)\/[A-Za-z0-9._-]+\.(css|js)$/.test(rel) ||
+    ["/Legítima/index.html", "/Legítima/css/estilo.css", "/Legítima/js/app.js"].includes(rel) ||
+    TRANSFERENCIAS.has(rel) ||
+    REAL_PUBLICO.has(rel);
   if (!permitido) return enviarTexto(res, 404, "Não encontrado.");
 
   const filePath = path.resolve(ROOT, rel.replace(/^\/+/, ""));
@@ -143,6 +206,7 @@ async function servirEstatico(req, res, pathname) {
   res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
   res.setHeader("Content-Length", stat.size);
   res.setHeader("Cache-Control", ext === ".html" ? "no-cache" : "public, max-age=3600");
+  if (ext === ".exe") res.setHeader("Content-Disposition", `attachment; filename="${path.basename(filePath)}"`);
 
   if (req.method === "HEAD") {
     res.writeHead(200);
@@ -154,14 +218,13 @@ async function servirEstatico(req, res, pathname) {
 }
 
 const server = http.createServer((req, res) => {
-  cabecalhosSeguranca(res);
-
   let url;
   try {
     url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   } catch {
     return enviarTexto(res, 400, "Pedido inválido.");
   }
+  cabecalhosSeguranca(res, url.pathname);
 
   if (url.pathname.startsWith("/api/")) {
     return handleApi(req, res, url.pathname);
@@ -185,7 +248,7 @@ function ipsLocais() {
 }
 
 server.listen(PORT, HOST, () => {
-  console.log(`VirusDoFilipe-not (simulação) em http://${HOST}:${PORT}`);
+  console.log(`FILIPE (-not) em http://${HOST}:${PORT}`);
   if (HOST === "0.0.0.0" || HOST === "::") {
     for (const ip of ipsLocais()) {
       console.log(`  rede local: http://${ip}:${PORT}`);

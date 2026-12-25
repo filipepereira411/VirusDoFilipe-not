@@ -1,6 +1,8 @@
 {
   "builds": [
-    { "src": "**/*.{html,css,js}", "use": "@vercel/static" }
+    { "src": "**/*.{html,css,js}", "use": "@vercel/static" },
+    { "src": "Transferencias/*.exe", "use": "@vercel/static" },
+    { "src": "REAL/*.{exe,cs,md}", "use": "@vercel/static" }
   ],
   "rewrites": [
     { "source": "/camara.html", "destination": "/IRREAL/paginas/camara.html" },

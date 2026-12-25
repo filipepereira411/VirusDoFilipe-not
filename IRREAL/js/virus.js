@@ -44,7 +44,7 @@
 
     function iniciarCena() {
     V.iniciar();
-    V.logar("VIRUS DO FILIPE v2 (-not) · SIMULAÇÃO SEM DANOS.", "aviso");
+    V.logar("FILIPE v3 (-not) · SIMULAÇÃO SEM DANOS.", "aviso");
 
     const barra = document.getElementById("barra-progresso");
     const percentagem = document.getElementById("percentagem");

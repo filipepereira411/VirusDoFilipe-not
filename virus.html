@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VIRUS DO FILIPE — SIMULAÇÃO (-not)</title>
+  <title>FILIPE — SIMULAÇÃO (-not)</title>
   <link rel="stylesheet" href="IRREAL/css/estilo.css">
   <script src="IRREAL/js/comum.js" defer></script>
   <script src="IRREAL/js/virus.js" defer></script>
@@ -11,8 +11,8 @@
 <body>
   <header class="barra-topo">
     <div class="marca">
-      VIRUS DO FILIPE
-      <small>v2 · versão -not · não é um vírus</small>
+      FILIPE
+      <small>v3 · painel de apps · versão -not · não é um vírus</small>
     </div>
     <nav class="navegacao" aria-label="Navegação">
       <a href="index.html" class="ativo">Início</a>
@@ -31,7 +31,7 @@
       <button type="button" class="botao" id="botao-reiniciar-cena">Recarregar cena</button>
     </div>
 
-    <h1 class="titulo" data-text="VIRUS DO FILIPE">VIRUS DO FILIPE</h1>
+    <h1 class="titulo" data-text="FILIPE">FILIPE</h1>
     <p class="subtitulo">
       O "vírus" que não é vírus · <strong>-not</strong> · não afecta nada · hora:
       <span id="relogio-topo">--:--:--</span>
@@ -98,6 +98,28 @@
       </div>
     </section>
 
+    <section class="caixa" aria-label="Página de dados reais">
+      <h2>FILIPE.HTML · o único ficheiro com dados reais (enviar / receber)</h2>
+      <div class="grade">
+        <a class="cartao" href="filipe.html">
+          <span class="etiqueta">DADOS EXPLÍCITOS · NÃO É UM VÍRUS</span>
+          <strong>Enviar e receber mensagens</strong>
+          <p>O único sítio que envia e recebe dados: só o texto que tu escreves, via servidor local. Sem câmara, microfone, ficheiros ou envios escondidos.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="caixa" aria-label="App legítima">
+      <h2>CAMADA LEGÍTIMA · câmara e microfone reais (com permissão)</h2>
+      <div class="grade">
+        <a class="cartao" href="Legítima/index.html">
+          <span class="etiqueta">APP LEGÍTIMA · LOCAL</span>
+          <strong>Pré-visualização de câmara e microfone</strong>
+          <p>Permissão explícita do browser, visível só neste separador. Sem gravação, sem upload, sem guardar nada.</p>
+        </a>
+      </div>
+    </section>
+
     <section class="caixa" aria-label="Registo">
       <h2>Terminal de eventos simulados</h2>
       <div class="terminal" id="terminal" aria-live="polite"></div>
@@ -109,7 +131,7 @@
         Não pede permissões de câmara, microfone ou localização · não lê ficheiros ·
         não envia dados para a rede · não altera o sistema · não se propaga ·
         não bloqueia o navegador. Parece um vírus "a sério", é apenas teatro.
-        O ficheiro <strong>virus.html</strong> é cópia exacta deste <strong>index.html</strong>.
+        A página de entrada <strong>index.html</strong> tem uma cópia exacta para o caminho antigo.
       </p>
     </section>
   </main>
@@ -119,7 +141,7 @@
       <h2 id="titulo-autorizacao">[CAMADA IRREAL] PERMITIR ACESSO?</h2>
       <p>
         Esta é a porta de entrada da <strong>simulação</strong> (IRREAL). Nada será acedido no seu computador.
-        No mundo <strong>REAL</strong>, o <code>REAL/virus.exe</code> faz a mesma pergunta antes de abrir esta página.
+        No mundo <strong>REAL</strong>, o <code>REAL/filipe.exe</code> faz a mesma pergunta antes de abrir esta página.
       </p>
       <div class="botoes">
         <button type="button" class="botao botao-perigo" id="autorizar-sim">Sim · iniciar simulação</button>
@@ -132,7 +154,7 @@
     <div class="modal">
       <h2 id="titulo-modal">[AVISO SIMULADO]</h2>
       <p>
-        "O VIRUS DO FILIPE tomou controlo do sistema!" — mentira! Isto é só um efeito
+        "O FILIPE tomou controlo do sistema!" — mentira! Isto é só um efeito
         de susto em HTML/CSS/JS, sem qualquer acesso real ao seu computador.
       </p>
       <div class="botoes">
@@ -145,7 +167,7 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <footer class="rodape">
-    VirusDoFilipe-not v2 · não é mau, não afecta nada · sem dependências · prima ESC para terminar
+    FILIPE · -not v3 · não é mau, não afecta nada · sem dependências · prima ESC para terminar
   </footer>
 </body>
 </html>

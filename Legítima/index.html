@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câmara & Microfone — Pré-visualização Local</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Pré-visualização Local</h1>
+      <p>Câmara e microfone no browser — <strong>sem gravação, sem upload, sem armazenamento</strong></p>
+    </div>
+    <span class="selo">100% LOCAL</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso">
+      O browser vai pedir permissão quando carregares em <strong>Iniciar</strong>. Os fluxos de vídeo e áudio
+      ficam apenas neste separador e são encerrados logo que carregues em <strong>Parar</strong> ou feches a página.
+      Nada é gravado, enviado para a rede ou guardado.
+    </div>
+
+    <section class="painel">
+      <div class="visor-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="placeholder" id="placeholder">
+          <span class="icon">📷</span>
+          <p>Câmara desligada</p>
+          <small>Carrega em «Iniciar» para autorizar</small>
+        </div>
+      </div>
+
+      <div class="controlos">
+        <div class="botoes">
+          <button type="button" class="botao primario" id="botao-iniciar">Iniciar</button>
+          <button type="button" class="botao perigo" id="botao-parar" disabled>Parar</button>
+          <button type="button" class="botao" id="botao-espelhar">Espelhar: ON</button>
+        </div>
+
+        <label class="campo" for="selector-camara">
+          <span>Câmara</span>
+          <select id="selector-camara" disabled><option value="">Predefinida</option></select>
+        </label>
+
+        <div class="campo">
+          <span>Nível do microfone</span>
+          <div class="medidor"><div class="barra" id="medidor-barra"></div></div>
+        </div>
+
+        <p class="estado" id="estado" role="status">Pronto.</p>
+        <p class="erro escondido" id="erro" role="alert"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Requer HTTPS ou <code>localhost</code> · sem dependências · sem ligações externas
+  </footer>
+</body>
+</html>
