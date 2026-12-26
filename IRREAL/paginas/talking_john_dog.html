@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talking John Dog (SIMULADO) — FILIPE</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/comum.js" defer></script>
+  <script src="../js/talking_john_dog.js" defer></script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="marca">
+      FILIPE
+      <small>Módulo · Talking John Dog · SIMULADO</small>
+    </div>
+    <nav class="navegacao" aria-label="Navegação">
+      <a href="../../index.html">Início</a>
+      <a href="camara.html">Câmara</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="acesso_dispositivo.html">Dispositivo</a>
+      <a href="talking_john_dog.html" class="ativo">John Dog</a>
+      <button type="button" data-desinfetar>Desinfetar</button>
+    </nav>
+    <span class="selo">SEM ACESSO REAL</span>
+  </header>
+
+  <main class="conteudo">
+    <div class="aviso-seguro escondido" id="estado-desinfetado">
+      Limpo. O cão não acedeu ao microfone, à câmara, a ficheiros nem à rede.
+      <button type="button" class="botao" data-reiniciar>Reiniciar</button>
+    </div>
+
+    <h1 class="titulo" data-text="TALKING JOHN DOG">TALKING JOHN DOG</h1>
+    <p class="subtitulo">
+      Mascote de teatro (-not). Ele "fala" com frases inventadas no ecrã — <strong>não</strong> ouve o teu microfone,
+      <strong>não</strong> usa câmara e <strong>não</strong> instala nada.
+    </p>
+
+    <section class="caixa">
+      <h2>John Dog</h2>
+      <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+        <canvas id="dog-canvas" width="320" height="320" style="max-width:100%; border:1px solid var(--borda); border-radius:10px; background:#0a0f18;"></canvas>
+        <div style="flex:1; min-width:220px;">
+          <p class="subtitulo" id="fala" style="font-size:16px; min-height:56px; color:var(--texto);">Olá! Eu sou o John Dog. (-not)</p>
+          <div class="botoes">
+            <button type="button" class="botao botao-perigo" id="botao-falar">Falar</button>
+            <button type="button" class="botao" id="botao-mimar">Mimar</button>
+            <button type="button" class="botao botao-limpo" data-desinfetar>Desinfetar</button>
+          </div>
+          <p class="subtitulo" style="margin-top:14px;">Toques: <strong id="toques">0</strong> · Frases: <strong id="frases">0</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="caixa">
+      <h2>Registo</h2>
+      <div class="terminal" id="terminal" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="fundo-modal" id="modal-autorizacao" role="dialog" aria-modal="true" aria-labelledby="titulo-autorizacao">
+    <div class="modal">
+      <h2 id="titulo-autorizacao">[IRREAL] PERMITIR ACESSO?</h2>
+      <p>Iniciar o Talking John Dog (simulação)? Não usa microfone, câmara, ficheiros nem rede.</p>
+      <div class="botoes">
+        <button type="button" class="botao botao-perigo" id="autorizar-sim">Sim · iniciar simulação</button>
+        <button type="button" class="botao botao-limpo" id="autorizar-nao">Não · recusar e sair</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <footer class="rodape">FILIPE · -not v3 · Talking John Dog 100% simulado · prima ESC para terminar</footer>
+</body>
+</html>

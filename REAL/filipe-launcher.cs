@@ -46,7 +46,7 @@ internal static class FilipeLauncher
         using (var form = new Form())
         {
             form.Text = "Filipe · Painel de Apps (SIMULACAO -not)";
-            form.Size = new Size(440, 510);
+            form.Size = new Size(440, 550);
             form.StartPosition = FormStartPosition.CenterScreen;
             form.FormBorderStyle = FormBorderStyle.FixedDialog;
             form.MaximizeBox = false;
@@ -85,8 +85,9 @@ internal static class FilipeLauncher
                 new { Nome = "3  Galeria (real + simulada)", Local = Path.Combine("IRREAL", "paginas", "galeria.html"), Url = baseUrl + "/IRREAL/paginas/galeria.html" },
                 new { Nome = "4  Acesso ao dispositivo",   Local = Path.Combine("IRREAL", "paginas", "acesso_dispositivo.html"), Url = baseUrl + "/IRREAL/paginas/acesso_dispositivo.html" },
                 new { Nome = "5  Antivirus (simulado)",    Local = Path.Combine("IRREAL", "paginas", "antivirus.html"), Url = baseUrl + "/IRREAL/paginas/antivirus.html" },
-                new { Nome = "6  App LEGITIMA (camara/microfone)", Local = "", Url = urlLegitima },
-                new { Nome = "7  FILIPE.HTML (enviar/receber dados)", Local = "filipe.html", Url = baseUrl + "/filipe.html" }
+                new { Nome = "6  Talking John Dog (-not)", Local = Path.Combine("IRREAL", "paginas", "talking_john_dog.html"), Url = baseUrl + "/IRREAL/paginas/talking_john_dog.html" },
+                new { Nome = "7  App LEGITIMA (camara/microfone)", Local = "", Url = urlLegitima },
+                new { Nome = "8  FILIPE.HTML (enviar/receber dados)", Local = "filipe.html", Url = baseUrl + "/filipe.html" }
             };
 
             for (int i = 0; i < apps.Length; i++)
@@ -99,7 +100,7 @@ internal static class FilipeLauncher
                     Size = new Size(396, 32),
                     FlatStyle = FlatStyle.Flat
                 };
-                botao.FlatAppearance.BorderColor = (i == 5 || i == 6)
+                botao.FlatAppearance.BorderColor = (i == 6 || i == 7)
                     ? Color.FromArgb(47, 224, 138)
                     : Color.FromArgb(255, 46, 77);
                 string alvo = string.IsNullOrEmpty(app.Local) ? "" : Path.Combine(pastaProjeto, app.Local);
@@ -115,7 +116,7 @@ internal static class FilipeLauncher
             var abrirTudo = new Button
             {
                 Text = "ABRIR TUDO (todos os separadores)",
-                Location = new Point(16, 370),
+                Location = new Point(16, 408),
                 Size = new Size(396, 32),
                 FlatStyle = FlatStyle.Flat,
                 BackColor = Color.FromArgb(58, 22, 36)

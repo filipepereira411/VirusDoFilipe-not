@@ -57,6 +57,7 @@ const PAGINAS = new Set([
   "/IRREAL/paginas/galeria.html",
   "/IRREAL/paginas/acesso_dispositivo.html",
   "/IRREAL/paginas/antivirus.html",
+  "/IRREAL/paginas/talking_john_dog.html",
 ]);
 
 // Compatibilidade com os caminhos antigos
@@ -65,6 +66,7 @@ const ALIASES = {
   "/galeria.html": "/IRREAL/paginas/galeria.html",
   "/acesso_dispositivo.html": "/IRREAL/paginas/acesso_dispositivo.html",
   "/antivirus.html": "/IRREAL/paginas/antivirus.html",
+  "/talking_john_dog.html": "/IRREAL/paginas/talking_john_dog.html",
 };
 
 function enviarTexto(res, codigo, texto) {
